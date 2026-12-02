@@ -181,7 +181,7 @@ def ojas(Y, Uhat, U, eta=0.5):
 
     return Uhat, np.array(errors)
 
-def streaming_procrustes_subspace_adaptation(X, Z, Ys, Yt, ts, tt, window_length, k=5, interptype='time', rotation=True, scaling=True, manifold_visual=False):
+def streaming_procrustes_subspace_adaptation(X, Z, Ys, Yt, ts, tt, window_length, k=5, interptype=None, rotation=True, scaling=True, manifold_visual=False):
     """
     Procrustes subspace adaptation with streaming domain. Operational subspace is found by Oja's algorithm using partially streamed Z
     """
@@ -191,7 +191,11 @@ def streaming_procrustes_subspace_adaptation(X, Z, Ys, Yt, ts, tt, window_length
     L = window_length
 
     # Interpolate inputs
-    X_interp, Z_interp = interpolate_inputs(X,Z,ts,tt,interptype=interptype)
+    if interptype is not None:
+        X_interp, Z_interp = interpolate_inputs(X,Z,ts,tt,interptype=interptype)
+    else:
+        X_interp = X
+        Z_interp = Z
 
     # Mean center and scale data to unit variance
     scaler = StandardScaler(with_std=True)
